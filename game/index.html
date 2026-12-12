@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0e14; color: #d7dee8;
+    font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+  #wrap { display: flex; gap: 14px; height: 100vh; padding: 14px; }
+  #mapbox { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+  #title { font-size: 21px; font-weight: bold; letter-spacing: 1px; color: #ffd479; margin: 0 0 2px; }
+  #subtitle { font-size: 12.5px; color: #8fa3b8; margin: 0 0 8px; }
+  #map { flex: 1 1 auto; margin: 0; padding: 10px 12px; background: #0e1420;
+    border: 1px solid #2a3648; border-radius: 8px; overflow: hidden;
+    font-size: 14px; line-height: 1.04; letter-spacing: 2.6px; white-space: pre; }
+  #panel { flex: 0 0 348px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .card { background: #101826; border: 1px solid #2a3648; border-radius: 8px; padding: 10px 12px; }
+  .card h2 { margin: 0 0 6px; font-size: 12px; letter-spacing: 2px; color: #7fd4c1; }
+  .row { font-size: 13.5px; line-height: 1.45; }
+  .dim { color: #8fa3b8; } .gold { color: #ffd479; } .bad { color: #ff8a7a; } .good { color: #9be15d; }
+  #quest { font-size: 14.5px; }
+  #clue { font-style: italic; color: #c9b8ff; }
+  #gear div { font-size: 13px; line-height: 1.5; }
+  #log { flex: 1 1 auto; overflow: hidden; font-size: 13px; line-height: 1.5; }
+  #log div:last-child { color: #fff; }
+  #minimap { font-size: 15px; line-height: 1.25; letter-spacing: 3px; white-space: pre; }
+  #keys { font-size: 12px; color: #8fa3b8; line-height: 1.55; }
+  #credits { font-size: 11.5px; color: #6d7f93; }
+  #end { position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+    background: rgba(5, 8, 13, 0.82); }
+  #end .box { background: #101826; border: 2px solid #ffd479; border-radius: 12px;
+    padding: 28px 40px; text-align: center; max-width: 640px; }
+  #end h1 { margin: 0 0 8px; font-size: 30px; color: #ffd479; letter-spacing: 1px; }
+  #end p { font-size: 15px; line-height: 1.6; margin: 6px 0; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="mapbox">
+    <p id="title">WHEN THE MOUNTAIN CALLS</p>
+    <p id="subtitle">an ASCII roguelike of one pass, nine regions, and the way back down</p>
+    <pre id="map" aria-label="ASCII map of the mountain pass"></pre>
+  </div>
+  <div id="panel">
+    <div class="card">
+      <h2>THE PASS</h2>
+      <div class="row">Seed <span class="gold" id="seed"></span> · Turn <span id="turn">0</span></div>
+      <div class="row">Region <span class="gold" id="region"></span></div>
+      <div id="minimap"></div>
+    </div>
+    <div class="card">
+      <h2>QUEST</h2>
+      <div class="row" id="quest"></div>
+      <div class="row" id="clue"></div>
+    </div>
+    <div class="card">
+      <h2>ADVENTURER</h2>
+      <div class="row" id="vitals"></div>
+      <div id="gear"></div>
+    </div>
+    <div class="card" id="log"></div>
+    <div class="card">
+      <div id="keys"></div>
+      <div id="credits">Art &amp; code: original ASCII, drawn for this game. No external art packs; no libraries.</div>
+    </div>
+  </div>
+</div>
+<div id="end"><div class="box" id="endbox"></div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
